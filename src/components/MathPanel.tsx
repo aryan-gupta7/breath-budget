@@ -59,7 +59,8 @@ export default function MathPanel({
               {view.constants.map((c) => (
                 <li key={c.key}>
                   <p>
-                    <strong>{c.label}</strong>: {c.value} <span className="muted">{c.unit}</span>{' '}
+                    <strong>{c.label}</strong>: {c.value}{' '}
+                    {c.unit !== '-' && <span className="muted">{c.unit}</span>}{' '}
                     <span className={`tag tag--${c.tag.toLowerCase()}`} title={TAG_TITLE[c.tag]}>
                       {c.tag}
                     </span>
