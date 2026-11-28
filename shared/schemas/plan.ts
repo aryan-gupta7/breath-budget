@@ -41,7 +41,7 @@ export type TipId =
   | 'wet_mop_not_sweep'
   | 'hepa_vacuum'
   | 'recirculate_ac_in_car'
-  | 'bedroom_airflow_co2'
+  | 'bedroom_airflow_no_seal'
   | 'keep_medicines_handy'
   | 'hydrate_no_regret'
   | 'check_aqi_trend'
