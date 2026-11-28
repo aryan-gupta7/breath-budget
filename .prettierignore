@@ -1,0 +1,12 @@
+node_modules
+dist
+coverage
+playwright-report
+test-results
+package-lock.json
+src/components/arc
+development.md
+idea.md
+hackathon.md
+research_notes
+reports
