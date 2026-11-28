@@ -1,0 +1,28 @@
+{
+  "lang": "en",
+  "focusMemberId": "m1",
+  "air": { "cOutUgM3": 250, "pm25Mean24h": 250, "pm10Mean24h": 260 },
+  "profile": {
+    "members": [
+      {
+        "id": "m1",
+        "ageGroup": "under5",
+        "conditions": [],
+        "awayFromHome": false,
+        "commute": null,
+        "cooksOrPresent": "no",
+        "maskFit": "casual"
+      }
+    ],
+    "homeAreaM2": 30,
+    "bedroomAreaM2": 12,
+    "windowHabit": "closed",
+    "cookingFuel": "lpg_png",
+    "cookMinutesPerDay": 90,
+    "kitchenExhaust": "none",
+    "purifier": { "owned": false, "runsInBedroomAtNight": false },
+    "indoorBurning": [],
+    "lpgCylindersPerMonth": 1,
+    "region": "delhi_ncr"
+  }
+}

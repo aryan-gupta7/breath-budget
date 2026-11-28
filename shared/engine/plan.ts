@@ -96,7 +96,7 @@ function selectTips(h: HouseholdT, m: MemberT, hasPurifierAction: boolean): TipI
     tips.push('commute_alternatives_note');
   tips.push('no_indoor_burning', 'wet_mop_not_sweep', 'hepa_vacuum');
   if (hasPurifierAction || h.windowHabit === 'closed' || h.purifier.owned)
-    tips.push('bedroom_airflow_co2');
+    tips.push('bedroom_airflow_no_seal');
   if (h.purifier.owned || hasPurifierAction) tips.push('purifier_filter_care');
   if (m.commute?.mode === 'car_ac' || m.commute?.mode === 'car_open')
     tips.push('recirculate_ac_in_car');
