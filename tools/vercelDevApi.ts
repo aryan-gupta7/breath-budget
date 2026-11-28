@@ -67,15 +67,20 @@ export function vercelDevApi(): Plugin {
         }
         void (async () => {
           try {
-            const mod = (await server.ssrLoadModule('/api/explain.ts')) as {
-              handler: (r: Request) => Promise<Response>;
-            };
-            const response = await mod.handler(await toRequest(req));
+            const mod = (await server.ssrLoadModule('/api/explain.ts')) as Record<
+              string,
+              (r: Request) => Response | Promise<Response>
+            >;
+            const fn = mod[req.method ?? 'POST'] ?? mod.POST;
+            if (fn === undefined) throw new Error('no handler');
+            const response = await fn(await toRequest(req));
             res.statusCode = response.status;
             response.headers.forEach((v, k) => res.setHeader(k, v));
             res.end(Buffer.from(await response.arrayBuffer()));
           } catch (err) {
-            server.config.logger.error(`api/explain failed: ${(err as Error).name}`);
+            server.config.logger.error(
+              `api/explain failed: ${(err as Error).name} ${(err as Error).message}`,
+            );
             res.statusCode = 500;
             res.end('{"error":{"code":"internal"}}');
           }

@@ -17,6 +17,7 @@ export default defineConfig(
       'src/components/arc/**',
       'research_notes',
       'eslint.config.js',
+      'scripts',
     ],
   },
   js.configs.recommended,

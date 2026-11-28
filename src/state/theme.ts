@@ -9,7 +9,8 @@ export const readThemePref = (): ThemePref => {
 };
 
 export const systemPrefersDark = (): boolean =>
-  typeof window.matchMedia === 'function' && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  typeof window.matchMedia === 'function' &&
+  window.matchMedia('(prefers-color-scheme: dark)').matches;
 
 export const effectiveTheme = (pref: ThemePref): 'light' | 'dark' =>
   pref === 'system' ? (systemPrefersDark() ? 'dark' : 'light') : pref;

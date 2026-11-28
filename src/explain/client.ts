@@ -1,6 +1,5 @@
 import {
   ExplainResponseSchema,
-  type Explanation,
   type ExplainRequestT,
   type ExplainResponse,
 } from '../../shared/schemas/llm.js';
@@ -28,7 +27,7 @@ export async function fetchExplanation(
       source: d.source,
       lang: 'en',
       requestId: d.requestId,
-      explanation: d.explanation as Explanation,
+      explanation: d.explanation,
       replacedFields: d.replacedFields,
       allowedActionIds: d.allowedActionIds,
       ...(d.model === undefined ? {} : { model: d.model }),

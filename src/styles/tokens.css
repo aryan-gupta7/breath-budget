@@ -1,0 +1,41 @@
+/* App tokens layered on the Arc foundation. Band colours come from the spec (4.3): text label and glyph always accompany them. */
+:root {
+  --font-geist:
+    system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'Noto Sans Devanagari', 'Nirmala UI',
+    sans-serif;
+  --font-inter:
+    system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'Noto Sans Devanagari', 'Nirmala UI',
+    sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --band-good-bg: #1e7b34;
+  --band-good-fg: #ffffff;
+  --band-satisfactory-bg: #b7e4a6;
+  --band-satisfactory-fg: #10270c;
+  --band-moderate-bg: #ffe45c;
+  --band-moderate-fg: #2b2400;
+  --band-poor-bg: #ffb067;
+  --band-poor-fg: #2b1700;
+  --band-very_poor-bg: #c62828;
+  --band-very_poor-fg: #ffffff;
+  --band-severe-bg: #7b1113;
+  --band-severe-fg: #ffffff;
+  /* boundary of chips and inputs: 3:1 against the page in both themes (WCAG 1.4.11) */
+  --chip-border: #1a1a1a;
+  --field-border: #6b6b6b;
+  --link: var(--accent-strong);
+  --error: #b3261e;
+  --warn-bg: #fff4d6;
+  --warn-fg: #4a3500;
+  --info-bg: #e6f0fb;
+  --info-fg: #0d2f55;
+}
+:root[data-theme='dark'] {
+  --chip-border: #f4f4ef;
+  --field-border: #9a9a9a;
+  --error: #ffb4ab;
+  --warn-bg: #3a2f10;
+  --warn-fg: #ffe9b0;
+  --info-bg: #14283f;
+  --info-fg: #cfe3fa;
+}
