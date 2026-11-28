@@ -41,6 +41,11 @@ h3 {
 p {
   margin: 0 0 var(--space-3);
 }
+strong,
+b,
+th {
+  font-weight: 500; /* Arc type rule: 400 and 500 only */
+}
 a {
   color: var(--link);
   text-underline-offset: 3px;
