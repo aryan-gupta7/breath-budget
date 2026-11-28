@@ -236,8 +236,8 @@ describe('HouseholdForm', () => {
     initial?: HouseholdT;
     onSubmit?: () => void;
   }) => {
-    const [h, setH] = (require_react).useState(initial);
-    const ref = (require_react).useRef<HTMLDivElement>(null);
+    const [h, setH] = require_react.useState(initial);
+    const ref = require_react.useRef<HTMLDivElement>(null);
     return <HouseholdForm value={h} onChange={setH} onSubmit={onSubmit} summaryRef={ref} />;
   };
   it('labels fields, flags an invalid area with aria-invalid and a message, and focuses the error summary', async () => {

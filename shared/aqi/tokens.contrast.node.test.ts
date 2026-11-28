@@ -25,7 +25,7 @@ const vars = (theme: Theme): Record<string, string> => {
     const applies = isRoot || isGreen || (theme === 'dark' && (isDark || isDarkGreen));
     if (!applies) continue;
     for (const m of b.slice(i + 1).matchAll(/--([\w-]+)\s*:\s*([^;]+);/g))
-      out[m[1]!] = (m[2]!).trim();
+      out[m[1]!] = m[2]!.trim();
   }
   return out;
 };
