@@ -21,7 +21,8 @@ export const FORMULAS: Record<ActionIdT, string> = {
     'avoided = R x D_sleep, R = min( (Q/V) / (a + k + Q/V), field cap ), Q = rated CADR x derate, V = bedroom volume',
   close_windows_smog_hours:
     'avoided = (D_before - D_closed) x (1 - f), f = (1 - exp(-lambda T)) / (lambda T), lambda = a_closed + k, T = 24 h; C_in = (a P_eff C_out + S/V) / (a + k)',
-  n95_commute: 'avoided = eff x D_commute, eff = 1 - total inward leakage, D_commute = sum of C_out x Y x VR x t over all commute legs',
+  n95_commute:
+    'avoided = eff x D_commute, eff = 1 - total inward leakage, D_commute = sum of C_out x Y x VR x t over all commute legs',
   limit_outdoor_time:
     'avoided = D_outdoor(moved minutes) - D_indoor(moved minutes), moved minutes = adherence x default outdoor minutes',
   commute_co2_card: 'kg CO2 per week = km one way x 2 x days per week x g per passenger-km / 1000',
@@ -77,7 +78,10 @@ const constantRow = (d: ConstDef): MathConstant => {
       ? same
         ? show(central)
         : `${show(central)} (least favourable ${show(pess)}, most favourable ${show(opt)})`
-      : [pess, central, opt].map(show).filter((x) => x !== '').join('; ');
+      : [pess, central, opt]
+          .map(show)
+          .filter((x) => x !== '')
+          .join('; ');
   return {
     key: d.key,
     label: d.label,
@@ -103,7 +107,11 @@ export function buildMathView(plan: Plan, action: PlanAction, h: HouseholdT, m: 
   const figures: MathView['figures'] = [];
   const extras: string[] = [];
   if (action.id !== 'commute_co2_card') {
-    if (action.quantified && action.pctDoseAvoided !== undefined && action.ugAvoided !== undefined) {
+    if (
+      action.quantified &&
+      action.pctDoseAvoided !== undefined &&
+      action.ugAvoided !== undefined
+    ) {
       const p = action.pctDoseAvoided;
       const u = action.ugAvoided;
       figures.push(
@@ -121,7 +129,9 @@ export function buildMathView(plan: Plan, action: PlanAction, h: HouseholdT, m: 
     }
     figures.push({
       label: 'Baseline for this member',
-      value: plan.quantified ? `about ${fmtThousands(Math.round(plan.baseline.ugPerDay / 10) * 10)} ug inhaled per day` : 'not shown for your home',
+      value: plan.quantified
+        ? `about ${fmtThousands(Math.round(plan.baseline.ugPerDay / 10) * 10)} ug inhaled per day`
+        : 'not shown for your home',
     });
   } else if (plan.commuteCo2 !== null) {
     figures.push({
@@ -140,17 +150,25 @@ export function buildMathView(plan: Plan, action: PlanAction, h: HouseholdT, m: 
     const day = computeDay(h, m, plan.cOutUgM3, baselineScenario(h));
     if (action.id === 'n95_commute') {
       for (const leg of day.legs) {
-        extras.push(`Commute leg: ${leg.label}, ${leg.minutes.toFixed(1)} min per trip, ratio ${String(leg.y)} (${leg.basis}).`);
+        extras.push(
+          `Commute leg: ${leg.label}, ${leg.minutes.toFixed(1)} min per trip, ratio ${String(leg.y)} (${leg.basis}).`,
+        );
       }
     } else {
-      extras.push(`Your current home air exchange: ${String(day.homeAch)} per hour (${h.windowHabit} windows).`);
+      extras.push(
+        `Your current home air exchange: ${String(day.homeAch)} per hour (${h.windowHabit} windows).`,
+      );
     }
   }
   if (action.noteIds.includes('stop_source_first')) {
-    extras.push('A smoke source is present, so the result depends on invented emission rates and no percentage is printed.');
+    extras.push(
+      'A smoke source is present, so the result depends on invented emission rates and no percentage is printed.',
+    );
   }
   if (action.id === 'commute_co2_card') {
-    extras.push('A climate effect only. It is not a change in the PM2.5 you breathe, and no dose or exposure figure is computed.');
+    extras.push(
+      'A climate effect only. It is not a change in the PM2.5 you breathe, and no dose or exposure figure is computed.',
+    );
   }
 
   return {

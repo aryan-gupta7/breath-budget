@@ -10,9 +10,9 @@ export async function fetchExplanation(
   signal?: AbortSignal,
   fetchFn: typeof fetch = (...a) => fetch(...a),
 ): Promise<ExplainResponse | null> {
-  const timeout = AbortSignal.timeout(14_000);
-  const sig = signal === undefined ? timeout : AbortSignal.any([signal, timeout]);
   try {
+    const timeout = AbortSignal.timeout(14_000);
+    const sig = signal === undefined ? timeout : AbortSignal.any([signal, timeout]);
     const res = await fetchFn('/api/explain', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },

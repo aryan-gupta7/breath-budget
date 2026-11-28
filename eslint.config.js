@@ -59,7 +59,7 @@ export default defineConfig(
   },
   {
     files: ['shared/**/*.ts'],
-    ignores: ['shared/server/**'],
+    ignores: ['shared/server/**', 'shared/**/*.test.ts'],
     rules: {
       'no-restricted-imports': [
         'error',

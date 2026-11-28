@@ -17,9 +17,10 @@ export function NumberField(props: {
   const [text, setText] = useState(String(props.value));
   // adjust state during render when the parent replaces the value (e.g. the example household)
   const [prev, setPrev] = useState(props.value);
-  if (prev !== props.value) {
+  if (!Object.is(prev, props.value)) {
     setPrev(props.value);
-    if (Number(text) !== props.value) setText(String(props.value));
+    // an invalid (NaN) value keeps whatever the person typed so they can fix it
+    if (Number.isFinite(props.value) && Number(text) !== props.value) setText(String(props.value));
   }
   const errId = `${props.id}-err`;
   const hintId = `${props.id}-hint`;

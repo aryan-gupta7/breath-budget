@@ -2,7 +2,13 @@ import { describe, expect, it } from 'vitest';
 import { E0, E2, E4 } from '../../tests/fixtures/profiles.js';
 import { ACTION_IDS } from '../schemas/plan.js';
 import { buildPlan, findAction } from './plan.js';
-import { ALL_CONSTANT_KEYS, buildMathView, constantRows, FORMULAS, PROVENANCE } from './provenance.js';
+import {
+  ALL_CONSTANT_KEYS,
+  buildMathView,
+  constantRows,
+  FORMULAS,
+  PROVENANCE,
+} from './provenance.js';
 
 describe('Show-the-math view is generated from the constants table', () => {
   it('every action id has one formula and one provenance string', () => {
@@ -12,7 +18,11 @@ describe('Show-the-math view is generated from the constants table', () => {
     }
   });
   it('every assumption key on every action resolves to a constant with a tag and sources', () => {
-    for (const [h, id] of [[E0, 'm1'], [E2, 'm1'], [E4, 'm1']] as const) {
+    for (const [h, id] of [
+      [E0, 'm1'],
+      [E2, 'm1'],
+      [E4, 'm1'],
+    ] as const) {
       const plan = buildPlan(h, 250, id);
       for (const a of plan.actions) {
         const rows = constantRows(a.assumptions);
