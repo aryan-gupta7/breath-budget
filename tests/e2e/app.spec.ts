@@ -124,6 +124,22 @@ test('5. no key: rule-based badge and full plan; API down falls back to local te
   await expect(page.getByRole('alertdialog')).toHaveCount(0);
 });
 
+test('7. keyboard: the skip link is the first stop and moves focus to the main content', async ({
+  page,
+}) => {
+  await setup(page);
+  await page.goto('/');
+  await page.keyboard.press('Tab');
+  const skip = page.getByRole('link', { name: 'Skip to main content' });
+  await expect(skip).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#main')).toBeFocused();
+  // the focus ring is drawn (not removed) on keyboard focus
+  await page.keyboard.press('Tab');
+  const width = await page.evaluate(() => getComputedStyle(document.activeElement ?? document.body).outlineWidth);
+  expect(parseFloat(width)).toBeGreaterThanOrEqual(2);
+});
+
 for (const scheme of ['light', 'dark'] as const) {
   test(`8. axe: form, plan and dialog open have no violations (${scheme})`, async ({ page }) => {
     await page.emulateMedia({ colorScheme: scheme, reducedMotion: 'reduce' });

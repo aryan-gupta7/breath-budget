@@ -128,9 +128,9 @@ npm run dev            # http://localhost:5173, the API runs locally through a V
 - **API handler.** The payload sent to Gemini contains no number and no engine figure (asserted leaf by leaf); injection strings in enum fields, client-supplied AQI or band, oversized bodies, wrong methods and origins, rate limiting, hostile model output (digits in Latin and Devanagari, fractions, HTML, token spoofing, verdict wording), upstream failures, and that the key never appears in a response or log line.
 - **Component.** Search debounce and abort, geolocation denial and focus, form validation and error summary, XSS as literal text, table semantics of the commute card.
 - **Contrast.** `shared/aqi/tokens.contrast.node.test.ts` reads the CSS tokens and asserts WCAG ratios for both themes.
-- **End to end (Playwright, Pixel 7 profile, frozen clock, all network mocked).** Happy path with the CSP violation listener, no-key and API-down fallbacks, and axe (WCAG 2.2 AA tags) on form, plan and dialog in light and dark.
+- **End to end (Playwright, Pixel 7 profile, frozen clock, all network mocked).** Happy path with the CSP violation listener, no-key and API-down fallbacks, a keyboard check (skip link, focus ring), and axe (WCAG 2.2 AA tags) on form, plan and dialog in light and dark.
 
-Measured on 28 Nov 2026: 272 unit and component tests and 4 end-to-end runs, all passing; coverage 88 % statements, 79 % branches, 84 % functions, 90 % lines (the `aqi` and `engine` folders are gated at 90/85/90/90).
+Measured on 28 Nov 2026: 272 unit and component tests and 5 end-to-end runs, all passing; coverage 88 % statements, 79 % branches, 84 % functions, 90 % lines (the `aqi` and `engine` folders are gated at 90/85/90/90).
 
 ## Accessibility
 
