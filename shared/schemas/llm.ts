@@ -43,8 +43,12 @@ export const buildLlmOutput = (allowed: readonly [ActionIdT, ...ActionIdT[]]) =>
     caveat: z.string().min(10).max(LIMITS.caveat),
   });
 
-export const jsonSchemaFor = (allowed: readonly [ActionIdT, ...ActionIdT[]]): unknown =>
-  z.toJSONSchema(buildLlmOutput(allowed));
+/** zod emits a "$schema" key that Gemini's schema subset may reject, so it is stripped. */
+export const jsonSchemaFor = (allowed: readonly [ActionIdT, ...ActionIdT[]]): unknown => {
+  const schema: Record<string, unknown> = { ...z.toJSONSchema(buildLlmOutput(allowed)) };
+  delete schema['$schema'];
+  return schema;
+};
 
 /** Text of an explanation, with unexpanded figure tokens. how_sure is rule-written, never by the model. */
 export interface Explanation {

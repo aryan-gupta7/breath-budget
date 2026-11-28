@@ -299,6 +299,16 @@ describe('POST /api/explain', () => {
     }
   });
 
+  it('logs the numeric upstream status (and nothing else about the failure) so a bad model id is diagnosable', async () => {
+    const deps = mkDeps({
+      callGemini: vi.fn(() => Promise.reject(new UpstreamError('error', 404))),
+    });
+    await handleExplain(post(e0), deps);
+    const line = JSON.parse(deps.logs[0]!) as Record<string, unknown>;
+    expect(line['fallbackReason']).toBe('upstream_error');
+    expect(line['upstreamStatus']).toBe(404);
+  });
+
   it('retries once on 429 and then falls back', async () => {
     const fn = vi.fn(() => Promise.reject(new UpstreamError('rate_limit', 429)));
     const deps = mkDeps({ callGemini: fn });
@@ -354,7 +364,15 @@ describe('POST /api/explain', () => {
       const o = JSON.parse(line) as Record<string, unknown>;
       expect(
         Object.keys(o).every((k) =>
-          ['evt', 'requestId', 'status', 'source', 'fallbackReason', 'latencyMs'].includes(k),
+          [
+            'evt',
+            'requestId',
+            'status',
+            'source',
+            'fallbackReason',
+            'upstreamStatus',
+            'latencyMs',
+          ].includes(k),
         ),
       ).toBe(true);
     }

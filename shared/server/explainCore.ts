@@ -59,6 +59,7 @@ export async function handleExplain(req: Request, deps: ExplainDeps): Promise<Re
   };
   let source = 'none';
   let fallbackReason: string | undefined;
+  let upstreamStatus: number | undefined;
   let status = 500;
 
   const done = (code: number, body: unknown, extra: Record<string, string> = {}): Response => {
@@ -70,6 +71,7 @@ export async function handleExplain(req: Request, deps: ExplainDeps): Promise<Re
         status,
         source,
         fallbackReason,
+        upstreamStatus,
         latencyMs: deps.now() - started,
       }),
     );
@@ -226,6 +228,7 @@ export async function handleExplain(req: Request, deps: ExplainDeps): Promise<Re
       text = await callWithRetry(args, deps, started);
     } catch (err) {
       if (err instanceof UpstreamError) {
+        upstreamStatus = err.status;
         return rules(
           err.kind === 'rate_limit'
             ? 'upstream_429'
