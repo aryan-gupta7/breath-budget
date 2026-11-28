@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "isSample": true,
+  "note": "SAMPLE: illustrative placeholder values for offline demos, not measurements",
+  "diurnal": [
+    1.12, 1.15, 1.17, 1.19, 1.17, 1.15, 1.22, 1.27, 1.19, 1.03, 0.86, 0.73, 0.64, 0.57, 0.54, 0.57,
+    0.7, 0.88, 1.03, 1.12, 1.17, 1.19, 1.17, 1.17
+  ],
+  "cities": [
+    {
+      "id": "delhi",
+      "name": "Delhi",
+      "lat": 28.61,
+      "lon": 77.21,
+      "tz": "Asia/Kolkata",
+      "utcOffsetSeconds": 19800,
+      "pm25Mean": 170,
+      "pm10Mean": 255,
+      "amplitude": 1.0
+    },
+    {
+      "id": "lucknow",
+      "name": "Lucknow",
+      "lat": 26.85,
+      "lon": 80.95,
+      "tz": "Asia/Kolkata",
+      "utcOffsetSeconds": 19800,
+      "pm25Mean": 140,
+      "pm10Mean": 230,
+      "amplitude": 1.0
+    },
+    {
+      "id": "patna",
+      "name": "Patna",
+      "lat": 25.59,
+      "lon": 85.14,
+      "tz": "Asia/Kolkata",
+      "utcOffsetSeconds": 19800,
+      "pm25Mean": 150,
+      "pm10Mean": 215,
+      "amplitude": 1.0
+    },
+    {
+      "id": "mumbai",
+      "name": "Mumbai",
+      "lat": 19.08,
+      "lon": 72.88,
+      "tz": "Asia/Kolkata",
+      "utcOffsetSeconds": 19800,
+      "pm25Mean": 55,
+      "pm10Mean": 110,
+      "amplitude": 0.5
+    },
+    {
+      "id": "bengaluru",
+      "name": "Bengaluru",
+      "lat": 12.97,
+      "lon": 77.59,
+      "tz": "Asia/Kolkata",
+      "utcOffsetSeconds": 19800,
+      "pm25Mean": 28,
+      "pm10Mean": 62,
+      "amplitude": 0.4
+    },
+    {
+      "id": "delhi_demo",
+      "name": "Delhi (demo preset)",
+      "lat": 28.61,
+      "lon": 77.21,
+      "tz": "Asia/Kolkata",
+      "utcOffsetSeconds": 19800,
+      "pm25Mean": 250,
+      "pm10Mean": 260,
+      "amplitude": 0.0,
+      "isDemoPreset": true
+    }
+  ]
+}
